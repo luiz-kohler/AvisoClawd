@@ -1,0 +1,25 @@
+name: Verificar estoque
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      testar_aviso:
+        description: Enviar um aviso de teste
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: verificar
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./verificar.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTAR_AVISO: ${{ inputs.testar_aviso }}
